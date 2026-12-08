@@ -1,6 +1,18 @@
-.gradle
+# Gradle y Android Studio
+.gradle/
+build/
 /local.properties
-/.idea/workspace.xml
-/.idea/libraries
+.idea/
+*.iml
+.kotlin/
+.cxx/
+captures/
+
+# Paquetes y claves de firma: nunca en el repositorio
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
+
 .DS_Store
-/build

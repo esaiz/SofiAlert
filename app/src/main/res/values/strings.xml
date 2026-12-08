@@ -1,4 +1,4 @@
 <resources>
     <string name="app_name">SofiAlert</string>
-    <string name="action_settings">Settings</string>
+    <string name="sin_conexion">No se han podido cargar las puntuaciones. Comprueba la conexión y vuelve a abrir la app.</string>
 </resources>
