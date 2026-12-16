@@ -5,6 +5,8 @@ App Android de [La Crónica desde el Sofá](https://lacronicadesdeelsofa.com/sof
 - Versión 1.0 (2015): cargaba una página de Heroku que ya no existe.
 - Versión 2.0 (2026): apunta a la versión web del blog. Los partidos se abren fuera de la app, en el navegador o en la app de la NBA.
 
+Los cambios de cada versión están en [CHANGELOG.md](CHANGELOG.md).
+
 De dónde salen los datos y cómo se calculan las puntuaciones: [docs/fuentes-de-datos-nba.md](docs/fuentes-de-datos-nba.md).
 
 ## Compilar
