@@ -1,0 +1,14 @@
+# Propone cada mes, en un pull request, las versiones nuevas de Gradle, del plugin de Android y de las acciones.
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      acciones:
+        patterns: ["*"]

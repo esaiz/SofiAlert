@@ -1,0 +1,35 @@
+# Compila la app y pasa el análisis estático (lint). No firma ni publica nada, y no usa claves.
+# El SDK de Android y el JDK 17 son los que trae la máquina de GitHub.
+name: Compilar
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compilar-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compilar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Comprobar que el wrapper de Gradle es el oficial
+        uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - name: Compilar y analizar
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          ./gradlew assembleDebug lintDebug --console=plain
+      - name: Avisos de lint
+        if: ${{ !cancelled() }}
+        run: cat app/build/reports/lint-results-debug.txt
